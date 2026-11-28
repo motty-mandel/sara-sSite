@@ -20,10 +20,6 @@ const dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.get
 const index = dayNumber % petnames.length;
 const petname = petnames[index];
 
-welcomeBanner.innerHTML = `
-    <h1>Good morning ${petname}!</h1>
-`;
-
 const imageSources = [
     "images/saraAndIBeach.jpeg",
     "images/saraAndIMoving.jpeg",
@@ -40,7 +36,7 @@ const imageSources = [
     "images/20260628_150043.jpg",
     "images/20260621_203749.jpg",
     "images/20260607_195005.jpg"
-    
+
 ];
 
 const imageIndex = dayNumber % imageSources.length;
@@ -49,6 +45,10 @@ const image = imageSources[imageIndex];
 imageEl.innerHTML = `
     <img src="./${image}" alt="pic-of-us" height="auto" width="100%" loading="lazy">
 `;
+
+// ------------------------------------------------------------------------------------
+
+const body = document.body;
 
 async function getWeather() {
     try {
@@ -70,10 +70,12 @@ async function getWeather() {
             welcomeBanner.innerHTML = `
                  <h1>Good morning ${petname}!</h1>
              `;
+            body.style.background = "linear-gradient(180deg,rgb(55, 155, 225) 0%,rgb(112, 190, 235) 28%,rgb(190, 213, 235) 48%,rgb(255, 190, 150) 72%,rgb(255, 220, 160) 100%)";
         } else {
             welcomeBanner.innerHTML = `
                  <h1>Good night ${petname}!</h1>
              `;
+            body.style.background = "linear-gradient(180deg,rgb(72, 48, 112) 0%,rgb(155, 75, 126) 25%,rgb(231, 105, 111) 52%,rgb(255, 145, 91) 76%,rgb(255, 194, 120) 100%)";
         }
 
 
@@ -85,7 +87,7 @@ async function getWeather() {
         weather.innerHTML = `
             <h3>You're gonna have to estimate the weather based off of feel this time!</h3>
         `
-
+        body.style.background = "linear-gradient(180deg,rgb(55, 155, 225) 0%,rgb(112, 190, 235) 28%,rgb(190, 213, 235) 48%,rgb(255, 190, 150) 72%,rgb(255, 220, 160) 100%)";
     }
 };
 
@@ -163,3 +165,12 @@ timeZone.innerHTML = `
 `;
 
 // --------------------------------------------------------------
+
+function getCurrency() {
+    fetch("https://api.currencylayer.com/convert?access_key=25030f6893428f55f2f49aec34122688&from=YOUR_FROM&to=YOUR_TO&amount=YOUR_AMOUNT", {
+        method: "GET"
+    })
+        .then(r => r.json())
+        .then(console.log)
+        .catch(console.error);
+}
