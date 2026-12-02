@@ -48,11 +48,45 @@ imageEl.innerHTML = `
 
 // ------------------------------------------------------------------------------------
 
+const weatherCode = [
+    
+{
+    0: "and clear",
+    1: "and mostly clear",
+    2: "and partly cloudy",
+    3: "and cloudy",
+    45: "with fog",
+    48: "with freezing fog",
+    51: "with a light drizzle",
+    53: "and drizzling",
+    55: "with a heavy drizzle",
+    56: "with a light freezing drizzle",
+    57: "with a freezing drizzle",
+    61: "with a light rain",
+    63: "with rain",
+    65: "with heavy rain",
+    66: "with light freezing rain",
+    67: "with freezing rain",
+    71: "with a light snow",
+    73: "and snowing",
+    75: "with heavy snow",
+    77: "with snow grains",
+    80: "with a light rain shower",
+    81: "with a rain shower",
+    82: "with a heavy rain shower",
+    85: "with a snow shower",
+    86: "with a heavy snow shower",
+    95: "with a thunderstorm",
+    96: "with a hailstorm",
+    99: "with a heavy hailstorm",
+    }
+]
+
 const body = document.body;
 
 async function getWeather() {
     try {
-        const response = await fetch("https://api.open-meteo.com/v1/forecast?latitude=31.769&longitude=35.2163&current=temperature_2m,is_day&timezone=auto");
+        const response = await fetch("https://api.open-meteo.com/v1/forecast?latitude=31.769&longitude=35.2163&current=temperature_2m,is_day,weather_code&timezone=auto");
 
         if (!response.ok) {
             throw new Error(`HTTP error! Status: ${response.status}`);
@@ -61,9 +95,10 @@ async function getWeather() {
         const data = await response.json();
         console.log(data);
 
-        currentTemp = Math.trunc(data.current.temperature_2m);
+        const currentTemp = Math.trunc(data.current.temperature_2m);
+        const currentWeather = weatherCode[0][data.current.weather_code] ?? "Unknown conditions";
         weather.innerHTML = `
-        <h3>The weather today is <br/> ${currentTemp} degrees celsius!</h3>
+        <h3>The weather today is <br/> ${currentTemp} degrees celsius, ${currentWeather}.</h3>
     `;
 
         if (data.current.is_day === 1) {
@@ -161,16 +196,18 @@ timeZone.innerHTML = `
         GIB: ${gibraltarTime} <br/>
         NY: ${newYorkTime} <br/>
         UK: ${londonTime}
-    </h3>
 `;
 
 // --------------------------------------------------------------
 
-function getCurrency() {
-    fetch("https://api.currencylayer.com/convert?access_key=25030f6893428f55f2f49aec34122688&from=YOUR_FROM&to=YOUR_TO&amount=YOUR_AMOUNT", {
-        method: "GET"
-    })
-        .then(r => r.json())
-        .then(console.log)
-        .catch(console.error);
-}
+// async function getMeme() {
+//     const response = await fetch("https://x.com/");
+
+//         //     if (!response.ok) {
+//         //     throw new Error(`HTTP error! Status: ${response.status}`);
+//         // }
+
+//         const data = await response;
+//         console.log(data)
+// };
+// getMeme();
