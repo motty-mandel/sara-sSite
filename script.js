@@ -2,6 +2,7 @@ const welcomeBanner = document.getElementById('welcomeBanner');
 const imageEl = document.getElementById('image');
 const weather = document.getElementById('weather');
 const refresh = document.getElementById('refresh');
+const currencyWidget = document.getElementById('currency');
 
 refresh.addEventListener('click', () => {
     window.location.reload();
@@ -49,36 +50,36 @@ imageEl.innerHTML = `
 // ------------------------------------------------------------------------------------
 
 const weatherCode = [
-    
-{
-    0: "and clear",
-    1: "and mostly clear",
-    2: "and partly cloudy",
-    3: "and cloudy",
-    45: "with fog",
-    48: "with freezing fog",
-    51: "with a light drizzle",
-    53: "and drizzling",
-    55: "with a heavy drizzle",
-    56: "with a light freezing drizzle",
-    57: "with a freezing drizzle",
-    61: "with a light rain",
-    63: "with rain",
-    65: "with heavy rain",
-    66: "with light freezing rain",
-    67: "with freezing rain",
-    71: "with a light snow",
-    73: "and snowing",
-    75: "with heavy snow",
-    77: "with snow grains",
-    80: "with a light rain shower",
-    81: "with a rain shower",
-    82: "with a heavy rain shower",
-    85: "with a snow shower",
-    86: "with a heavy snow shower",
-    95: "with a thunderstorm",
-    96: "with a hailstorm",
-    99: "with a heavy hailstorm",
+
+    {
+        0: "and clear",
+        1: "and mostly clear",
+        2: "and partly cloudy",
+        3: "and cloudy",
+        45: "with fog",
+        48: "with freezing fog",
+        51: "with a light drizzle",
+        53: "and drizzling",
+        55: "with a heavy drizzle",
+        56: "with a light freezing drizzle",
+        57: "with a freezing drizzle",
+        61: "with a light rain",
+        63: "with rain",
+        65: "with heavy rain",
+        66: "with light freezing rain",
+        67: "with freezing rain",
+        71: "with a light snow",
+        73: "and snowing",
+        75: "with heavy snow",
+        77: "with snow grains",
+        80: "with a light rain shower",
+        81: "with a rain shower",
+        82: "with a heavy rain shower",
+        85: "with a snow shower",
+        86: "with a heavy snow shower",
+        95: "with a thunderstorm",
+        96: "with a hailstorm",
+        99: "with a heavy hailstorm",
     }
 ]
 
@@ -197,6 +198,48 @@ timeZone.innerHTML = `
         NY: ${newYorkTime} <br/>
         UK: ${londonTime}
 `;
+
+// --------------------------------------------------------------
+
+async function currency() {
+    try {
+        const [responseUSD, responseNIS] = await Promise.all([
+            fetch("https://v6.exchangerate-api.com/v6/a0d39f42bddc5fb7ed933557/pair/GIP/USD"),
+            fetch("https://v6.exchangerate-api.com/v6/a0d39f42bddc5fb7ed933557/pair/GIP/ILS")
+        ]);
+
+        if (!responseUSD.ok) {
+            throw new Error(`USD HTTP error! Status: ${responseUSD.status}`);
+        }
+
+        if (!responseNIS.ok) {
+            throw new Error(`NIS HTTP error! Status: ${responseNIS.status}`);
+        }
+
+        const dataUSD = await responseUSD.json();
+        const dataNIS = await responseNIS.json();
+        const usdCurrency = dataUSD.conversion_rate;
+        const nisCurrency = dataNIS.conversion_rate;
+
+        const GIP = "1.00";
+        const USD = Number(String(usdCurrency).slice(0, -2));
+        const NIS = Number(String(nisCurrency).slice(0, -2))
+
+        currencyWidget.innerHTML = `
+            <h3>
+                GIP - ${GIP} <br>
+                NIS - ${NIS} <br>
+                USD - ${USD}
+            </h3>
+        `
+
+    } catch (error) {
+        console.error('Fetch operation failed:', error);
+    }
+}
+
+currency();
+
 
 // --------------------------------------------------------------
 
