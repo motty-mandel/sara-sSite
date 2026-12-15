@@ -36,8 +36,23 @@ const imageSources = [
     "images/20260628_155321.jpg",
     "images/20260628_150043.jpg",
     "images/20260621_203749.jpg",
-    "images/20260607_195005.jpg"
-
+    "images/20260607_195005.jpg",
+    "images/photo_3_2026-12-15_11-55-23.jpg",
+    "images/photo_12_2026-12-15_11-55-23.jpg",
+    "images/photo_13_2026-12-15_11-55-23.jpg",
+    "images/photo_2_2026-12-15_11-55-23.jpg",
+    "images/photo_5_2026-12-15_11-55-23.jpg",
+    "images/photo_9_2026-12-15_11-55-23.jpg",
+    "images/photo_10_2026-12-15_11-55-23.jpg",
+    "images/photo_11_2026-12-15_11-55-23.jpg",
+    "images/photo_14_2026-12-15_11-55-23.jpg",
+    "images/photo_15_2026-12-15_11-55-23.jpg",
+    "images/photo_16_2026-12-15_11-55-23.jpg",
+    "images/photo_4_2026-12-15_11-55-23.jpg",
+    "images/photo_6_2026-12-15_11-55-23.jpg",
+    "images/photo_7_2026-12-15_11-55-23.jpg",
+    "images/photo_8_2026-12-15_11-55-23.jpg",
+    "images/photo_1_2026-12-15_11-55-23.jpg",
 ];
 
 const imageIndex = dayNumber % imageSources.length;
@@ -50,7 +65,6 @@ imageEl.innerHTML = `
 // ------------------------------------------------------------------------------------
 
 const weatherCode = [
-
     {
         0: "and clear",
         1: "and mostly clear",
@@ -134,22 +148,27 @@ const jokeEl = document.getElementById('joke');
 
 async function getJoke() {
     try {
-        const apiKey = 'l7m0vyJzQT5W6izPZNwwAvOucbmiq88UvX8wRBGB';
-        const response = await fetch("https://api.api-ninjas.com/v1/dadjokes", {
-            headers: {
-                'X-Api-Key': apiKey
-            }
-        });
+        // const apiKey = 'l7m0vyJzQT5W6izPZNwwAvOucbmiq88UvX8wRBGB';
+        // const response = await fetch("https://api.api-ninjas.com/v1/dadjokes", {
+        //     headers: {
+        //         'X-Api-Key': apiKey
+        //     }
+        // });
+        // const joke = data[0].joke;
+        const response = await fetch("https://v2.jokeapi.dev/joke/Any");
 
         if (!response.ok) {
             throw new Error(`HTTP error! Status: ${response.status}`);
         }
 
         const data = await response.json();
-        const joke = data[0].joke;
+        console.log(data.setup, data.delivery);
+
+        const setup = data.setup;
+        const delivery = data.delivery;
 
         jokeEl.innerHTML = `
-            <h3>${joke}</h3>
+            <h3>${setup} ${delivery}</h3>
         `;
     } catch (error) {
         console.error('Fetch operation failed:', error);
