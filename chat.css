@@ -1,0 +1,51 @@
+body { touch-action: pan-y pinch-zoom; }
+#openChat { margin-top: 10px; }
+
+.chat {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100dvh;
+    box-sizing: border-box;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: linear-gradient(180deg, rgb(190, 213, 235), rgb(255, 220, 160));
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform .3s ease, visibility .3s;
+}
+.chat.open { transform: none; visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .chat { transition: none; } }
+
+.chat header { display: flex; align-items: center; gap: 12px; }
+.chat h2 { margin: 0; }
+.chat form { display: flex; gap: 8px; }
+.chat #loginForm { flex-direction: column; }
+.chat [hidden] { display: none; }
+.chat input, .chat button {
+    font: inherit;
+    font-size: 16px; /* stops iPhone zooming on focus */
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgb(79 110 255);
+}
+.chat button { background: rgb(79 110 255 / 25%); color: black; }
+#sendForm input { flex: 1; min-width: 0; }
+#chatStatus { margin: 0; }
+#chatStatus:empty { display: none; }
+
+#messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.msg {
+    align-self: flex-start;
+    max-width: 80%;
+    padding: 8px 12px;
+    border-radius: 14px;
+    background: white;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.msg.mine { align-self: flex-end; background: rgb(79 234 255 / 60%); }
+.msg small { display: block; opacity: .6; }

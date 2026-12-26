@@ -1,48 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sara's App</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chat.css">
     <link rel="manifest" href="manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Cursive:wght@400..700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Cursive:wght@400..700&display=swap" rel="stylesheet">
 </head>
-
 <body>
-    <div class="welcome-banner" id="welcomeBanner">
-    </div>
-
-    <div class="image" id="image">
-    </div>
-
+    <div class="welcome-banner" id="welcomeBanner"></div>
+    <div class="image" id="image"></div>
     <div class="widgets">
-        <div class="weather" id="weather">
-        </div>
-
-        <div class="joke" id="joke">                           
-        </div>
-
-        <div class="currency" id="currency">
-
-        </div>
-
-        <div class="timezone" id="timezone">
-
-        </div>
+        <div class="weather" id="weather"></div>
+        <div class="joke" id="joke">Hi babe😊sign in with your email - saraibgui345@gmail.com and the password - Iloveyouforever. I hope it works the first time!</div>
+        <div class="currency" id="currency"></div>
+        <div class="timezone" id="timezone"></div>
     </div>
-
-    <!-- <div class="goal-header">
-        <h2 style="margin: 0;">Goals for the day!</h2>
-    </div> -->
-
     <button class="refresh" id="refresh">Refresh</button>
+    <button class="refresh" id="openChat">Open chat</button>
+
+    <section class="chat" id="chat" aria-label="Chat" inert>
+        <header>
+            <button type="button" id="closeChat">Back</button>
+            <h2>Our chat</h2>
+        </header>
+        <p id="chatStatus" role="status">Connecting…</p>
+        <form id="loginForm" hidden>
+            <input id="email" type="email" placeholder="Email" aria-label="Email" autocomplete="username" required>
+            <input id="password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+            <button>Log in</button>
+        </form>
+        <div id="messages" aria-live="polite"></div>
+        <form id="sendForm" hidden>
+            <input id="text" placeholder="Message" aria-label="Message" maxlength="1000" autocomplete="off">
+            <button>Send</button>
+        </form>
+    </section>
 
     <script src="script.js"></script>
+    <script type="module" src="chat.js"></script>
 </body>
-
 </html>
